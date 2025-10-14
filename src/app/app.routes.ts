@@ -1,13 +1,28 @@
 import { Routes } from '@angular/router';
+import { provideRouter} from '@angular/router';
+import { InicioPage } from './pages/inicio/inicio.page';
+import { AboutPage } from './pages/about/about.page';
 
 export const routes: Routes = [
-  {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
-  },
+
   {
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'inicio',
     pathMatch: 'full',
   },
+  {
+    path: 'inicio',
+    component: InicioPage
+  },
+  {
+    path: 'about',
+    component: AboutPage
+  },
+  {
+    path: 'content',
+    loadComponent: () => import('./pages/content/content.page').then( m => m.ContentPage)
+  },
 ];
+
+export const appRouter = provideRouter(routes);
+ 

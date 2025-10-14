@@ -1,0 +1,132 @@
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(45deg, #58347a 0%, #2976eb 100%);
+    
+    ion-title {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: white;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+ion-content {
+  --background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  
+  .ion-padding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    position: relative;
+  }
+  
+
+  .ion-padding::before,
+  .ion-padding::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgb(238, 235, 235);
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .ion-padding::before {
+    width: 100px;
+    height: 100px;
+    top: 15%;
+    right: 10%;
+    animation-delay: -2s;
+  }
+  
+  .ion-padding::after {
+    width: 60px;
+    height: 60px;
+    bottom: 20%;
+    left: 15%;
+    animation-delay: -4s;
+  }
+  
+  p {
+    font-size: 1.4rem;
+    color: #444;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    position: relative;
+    
+    &::after {
+      content: '';
+      display: block;
+      font-size: 3rem;
+      margin-top: 1rem;
+    }
+  }
+  
+  ion-button {
+    --background: linear-gradient(45deg, #2729a5 0%, #00f2fe 100%);
+    --color: white;
+    --border-radius: 35px;
+    --padding-start: 2rem;
+    --padding-end: 2rem;
+    --padding-top: 1rem;
+    --padding-bottom: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 1;
+    position: relative;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    margin: 0 auto;
+    display: block;
+    width: fit-content;
+    
+    &:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+  }
+}
+
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+ion-content .ion-padding > * {
+  animation: slideInFromLeft 0.7s ease-out;
+}
+
+ion-content .ion-padding > ion-button {
+  animation-delay: 0.3s;
+  animation-fill-mode: both;
+}

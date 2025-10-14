@@ -1,0 +1,102 @@
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(45deg, #58347a 0%, #2976eb 100%);
+    
+    ion-title {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+ion-content {
+  --background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  
+  .ion-padding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    position: relative;
+  }
+  
+  .ion-padding::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+  }
+  
+  p {
+    font-size: 1.4rem;
+    color: #444;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    position: relative;
+    
+    &::after {
+      content: '';
+      display: block;
+      font-size: 3rem;
+      margin-top: 1rem;
+    }
+  }
+  
+  ion-button {
+    --background: linear-gradient(45deg, #2729a5 0%, #00f2fe 100%);
+    --color: #ffffff;
+    --border-radius: 30px;
+    --padding-start: 2.5rem;
+    --padding-end: 2.5rem;
+    --padding-top: 1.2rem;
+    --padding-bottom: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    z-index: 1;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(255, 154, 158, 0.3);
+    margin: 0 auto;
+    display: block;
+    width: fit-content;
+    
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 154, 158, 0.4);
+    }
+  }
+}
+
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+ion-content .ion-padding > * {
+  animation: bounceIn 0.8s ease-out;
+}
