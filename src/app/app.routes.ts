@@ -22,6 +22,10 @@ export const routes: Routes = [
     path: 'content',
     loadComponent: () => import('./pages/content/content.page').then( m => m.ContentPage)
   },
+  {
+    path: 'perfil',
+    loadComponent: () => import('./pages/perfil/perfil.page').then( m => m.PerfilPage)
+  },
 ];
 
 export const appRouter = provideRouter(routes);
